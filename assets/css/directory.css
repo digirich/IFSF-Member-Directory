@@ -1,0 +1,416 @@
+/* IFSF Members Directory — front-end styles. Visual language ported from the
+   Claude Design mockup (crimson/cream IFSF palette, Inter type). */
+
+.ifsf-directory, .ifsf-directory * , .ifsf-directory *::before, .ifsf-directory *::after {
+	box-sizing: border-box;
+}
+.ifsf-directory {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+	color: #22201D;
+	background: #F3F1EE;
+	-webkit-font-smoothing: antialiased;
+}
+.ifsf-directory ::-webkit-scrollbar { width: 8px; height: 8px; }
+.ifsf-directory ::-webkit-scrollbar-thumb { background: #D8D3CC; border-radius: 8px; }
+.ifsf-directory ::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes ifsfSlideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes ifsfFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- member type tabs ---- */
+.ifsf-tabs {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 16px 24px;
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	background: #F3F1EE;
+}
+.ifsf-tab {
+	cursor: pointer;
+	font-size: 13.5px;
+	font-weight: 700;
+	padding: 9px 16px;
+	border-radius: 20px;
+	background: #FFFFFF;
+	color: #3D3A34;
+	border: 1.5px solid #D8D3CC;
+	white-space: nowrap;
+}
+.ifsf-tab.is-active {
+	background: #8E1B2E;
+	color: #FFFFFF;
+	border-color: #8E1B2E;
+}
+
+/* ---- mobile search + filter trigger ---- */
+.ifsf-mobile-searchbar {
+	display: none;
+	position: sticky;
+	top: 0;
+	z-index: 35;
+	background: #F3F1EE;
+	border-bottom: 1px solid #E3DFD8;
+	padding: 12px 16px;
+	gap: 8px;
+}
+.ifsf-search-wrap { position: relative; }
+.ifsf-mobile-searchbar .ifsf-search-wrap { flex: 1; }
+.ifsf-search-input {
+	width: 100%;
+	padding: 11px 14px 11px 38px;
+	border-radius: 10px;
+	border: 1px solid #D8D3CC;
+	font-size: 15px;
+	font-family: inherit;
+	background: #FFFFFF;
+	color: #22201D;
+	outline: none;
+}
+.ifsf-search-icon {
+	position: absolute;
+	left: 13px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #9A9488;
+	font-size: 15px;
+}
+.ifsf-filters-btn {
+	border: 1px solid #D8D3CC;
+	background: #FFFFFF;
+	border-radius: 10px;
+	padding: 0 16px;
+	height: 44px;
+	font-size: 14px;
+	font-family: inherit;
+	font-weight: 600;
+	color: #22201D;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.ifsf-count-pill {
+	background: #8E1B2E;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	border-radius: 10px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ---- body layout ---- */
+.ifsf-body {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 24px;
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+/* ---- sidebar / filter groups (also used inside the mobile sheet) ---- */
+.ifsf-sidebar {
+	width: 280px;
+	flex-shrink: 0;
+	background: #FFFFFF;
+	border: 1px solid #E3DFD8;
+	border-radius: 14px;
+	padding: 20px;
+	position: sticky;
+	top: 16px;
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+}
+.ifsf-filter-group { margin-bottom: 22px; }
+.ifsf-filter-group:last-child { margin-bottom: 0; }
+.ifsf-filter-title {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: #8A8478;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 10px;
+}
+.ifsf-filter-title.ifsf-title-legacy { color: #8A6A2A; margin-bottom: 0; }
+.ifsf-filter-title.ifsf-title-api { color: #1E5F8C; margin-bottom: 0; }
+.ifsf-filter-sub { font-size: 11.5px; color: #9A9488; margin-bottom: 8px; }
+.ifsf-check-list { display: flex; flex-direction: column; gap: 2px; }
+.ifsf-country-list { max-height: 220px; overflow-y: auto; padding-right: 4px; }
+.ifsf-check-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	padding: 6px 4px;
+	cursor: pointer;
+}
+.ifsf-check-box {
+	width: 16px;
+	height: 16px;
+	border-radius: 5px;
+	border: 1.5px solid #D8D3CC;
+	background: #FFFFFF;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 1px;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+}
+.ifsf-check-round { border-radius: 50%; }
+.ifsf-check-box.is-checked { background: #8E1B2E; border-color: #8E1B2E; }
+.ifsf-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; display: inline-block; }
+.ifsf-check-label { font-size: 13.5px; font-weight: 500; color: #22201D; line-height: 1.35; }
+
+/* ---- main column ---- */
+.ifsf-main { flex: 1; min-width: 0; }
+.ifsf-main-search { margin-bottom: 16px; }
+.ifsf-main-search .ifsf-search-input { padding: 14px 16px 14px 44px; border-radius: 12px; font-size: 16px; }
+.ifsf-main-search .ifsf-search-icon { left: 16px; font-size: 17px; }
+
+.ifsf-results-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+	flex-wrap: wrap;
+}
+.ifsf-result-count { font-size: 14px; color: #5B564D; font-weight: 500; }
+.ifsf-result-count strong { font-weight: 700; color: #22201D; }
+.ifsf-sort { display: flex; align-items: center; gap: 8px; }
+.ifsf-sort span { font-size: 13px; color: #9A9488; font-weight: 500; }
+.ifsf-sort select {
+	border: 1px solid #D8D3CC;
+	background: #FFFFFF;
+	border-radius: 8px;
+	padding: 7px 10px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #22201D;
+	font-family: inherit;
+}
+
+/* ---- active filter chips ---- */
+.ifsf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ifsf-chip {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: #FBEDEE;
+	border: 1px solid #F0D3D6;
+	color: #8E1B2E;
+	font-size: 12.5px;
+	font-weight: 600;
+	padding: 6px 8px 6px 12px;
+	border-radius: 20px;
+}
+.ifsf-chip-remove {
+	cursor: pointer;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: rgba(142, 27, 46, 0.12);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	line-height: 1;
+}
+.ifsf-clear-all { cursor: pointer; font-size: 12.5px; font-weight: 700; color: #5B564D; padding: 6px 10px; }
+
+/* ---- empty state ---- */
+.ifsf-empty {
+	background: #FFFFFF;
+	border: 1px dashed #D8D3CC;
+	border-radius: 14px;
+	padding: 56px 24px;
+	text-align: center;
+}
+.ifsf-empty-icon { font-size: 32px; margin-bottom: 10px; }
+.ifsf-empty-title { font-size: 16px; font-weight: 700; color: #22201D; margin-bottom: 6px; }
+.ifsf-empty-sub { font-size: 14px; color: #8A8478; margin-bottom: 16px; }
+.ifsf-btn-inline { display: inline-block; }
+
+/* ---- desktop table ---- */
+.ifsf-table-wrap {
+	background: #FFFFFF;
+	border: 1px solid #E3DFD8;
+	border-radius: 14px;
+	overflow-x: auto;
+}
+.ifsf-table-head, .ifsf-row {
+	display: grid;
+	grid-template-columns: minmax(200px, 2.1fr) minmax(120px, 1fr) minmax(100px, 1.1fr) minmax(160px, 1.7fr) minmax(150px, 1.6fr) minmax(100px, 1.1fr);
+	min-width: 940px;
+	padding: 0 20px;
+}
+.ifsf-table-head {
+	background: #FAF8F5;
+	border-bottom: 1px solid #E3DFD8;
+}
+.ifsf-table-head .ifsf-col {
+	padding: 13px 8px;
+	font-size: 11.5px;
+	font-weight: 700;
+	color: #8A8478;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.ifsf-table-head .ifsf-col:first-child { padding-left: 0; }
+.ifsf-row {
+	border-bottom: 1px solid #F0EDE7;
+	cursor: pointer;
+	align-items: center;
+}
+.ifsf-row:hover { background: #FBFAF8; }
+.ifsf-row .ifsf-col { padding: 14px 8px; }
+.ifsf-col-company { display: flex; align-items: center; gap: 10px; min-width: 0; padding-left: 0 !important; }
+.ifsf-company-text { min-width: 0; }
+.ifsf-company-name {
+	font-size: 14.5px;
+	font-weight: 700;
+	color: #22201D;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.ifsf-hq { font-size: 12px; color: #9A9488; }
+.ifsf-badge { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
+.ifsf-country-cell { font-size: 13.5px; color: #3D3A34; }
+.ifsf-tags-cell { display: flex; flex-wrap: wrap; gap: 5px; }
+.ifsf-tag { font-size: 11px; font-weight: 600; color: #5B564D; background: #F0EDE7; padding: 3px 8px; border-radius: 6px; }
+.ifsf-tag-lg { font-size: 12.5px; font-weight: 600; color: #3D3A34; padding: 6px 12px; border-radius: 8px; }
+.ifsf-std-badge { font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+.ifsf-std-xml { color: #8A6A2A; background: #FBF2DE; }
+.ifsf-std-api { color: #1E5F8C; background: #E4EFF8; }
+.ifsf-cert { font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.ifsf-dot-sm { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+/* ---- avatar (logo / initials) ---- */
+.ifsf-avatar {
+	border-radius: 9px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-weight: 700;
+	flex-shrink: 0;
+	overflow: hidden;
+	position: relative;
+}
+.ifsf-avatar-img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 5px; }
+.ifsf-avatar-initials { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+
+/* ---- mobile / narrow card list ---- */
+.ifsf-card-list { display: none; flex-direction: column; gap: 10px; }
+.ifsf-card { background: #FFFFFF; border: 1px solid #E3DFD8; border-radius: 13px; padding: 14px; cursor: pointer; }
+.ifsf-card-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+.ifsf-card-head .ifsf-avatar { border-radius: 10px; }
+.ifsf-card-title { min-width: 0; flex: 1; }
+.ifsf-card-title .ifsf-company-name { font-size: 15px; }
+.ifsf-card-title .ifsf-hq { font-size: 12.5px; }
+.ifsf-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.ifsf-card-foot { display: flex; align-items: center; justify-content: space-between; }
+.ifsf-card-std { display: flex; gap: 5px; }
+
+/* ---- footnote ---- */
+.ifsf-footnote {
+	margin-top: 20px;
+	padding: 16px 20px;
+	background: #FBFAF8;
+	border: 1px solid #E3DFD8;
+	border-radius: 12px;
+	font-size: 12.5px;
+	color: #8A8478;
+	line-height: 1.6;
+}
+
+/* ---- overlays: mobile filter sheet + member detail drawer ---- */
+.ifsf-overlay-root { position: fixed; inset: 0; display: flex; }
+.ifsf-overlay-sheet { z-index: 100060; }
+.ifsf-overlay-detail { z-index: 100070; }
+.ifsf-overlay-bg { position: absolute; inset: 0; background: rgba(20, 18, 16, 0.45); animation: ifsfFadeIn 0.18s ease; }
+.ifsf-drawer {
+	position: relative;
+	margin-left: auto;
+	height: 100%;
+	background: #FFFFFF;
+	display: flex;
+	flex-direction: column;
+	animation: ifsfSlideIn 0.22s ease;
+}
+.ifsf-mobile-sheet { width: min(360px, 88vw); box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18); }
+.ifsf-detail-drawer { width: min(480px, 92vw); box-shadow: -8px 0 28px rgba(0, 0, 0, 0.2); overflow-y: auto; }
+
+.ifsf-sheet-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 18px;
+	border-bottom: 1px solid #E3DFD8;
+	flex-shrink: 0;
+}
+.ifsf-sheet-title { font-size: 16px; font-weight: 700; color: #22201D; }
+.ifsf-close { cursor: pointer; font-size: 18px; color: #9A9488; }
+.ifsf-close-abs { position: absolute; top: 18px; right: 20px; color: rgba(255, 255, 255, 0.8); }
+.ifsf-sheet-body { flex: 1; overflow-y: auto; padding: 18px; }
+.ifsf-sheet-foot { flex-shrink: 0; padding: 14px 18px; border-top: 1px solid #E3DFD8; display: flex; gap: 10px; }
+.ifsf-btn { text-align: center; cursor: pointer; font-size: 13.5px; font-weight: 700; padding: 12px; border-radius: 10px; }
+.ifsf-btn-ghost { flex: 1; color: #5B564D; background: #F0EDE7; }
+.ifsf-btn-primary { flex: 2; color: #fff; background: #8E1B2E; }
+.ifsf-empty .ifsf-btn-primary { flex: none; padding: 10px 18px; font-size: 13.5px; border-radius: 9px; }
+
+.ifsf-detail-head { padding: 22px 24px; background: #8E1B2E; flex-shrink: 0; position: relative; }
+.ifsf-detail-top { display: flex; align-items: center; gap: 14px; }
+.ifsf-detail-top .ifsf-avatar { border-radius: 12px; }
+.ifsf-detail-name { font-size: 19px; font-weight: 800; color: #fff; }
+.ifsf-detail-sub { font-size: 13px; color: rgba(255, 255, 255, 0.75); margin-top: 2px; }
+.ifsf-detail-badges { display: flex; gap: 8px; margin-top: 16px; }
+.ifsf-badge-onwhite { background: #fff; padding: 5px 10px; border-radius: 7px; white-space: nowrap; }
+.ifsf-badge-onred {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.15);
+	padding: 5px 10px;
+	border-radius: 7px;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.ifsf-detail-body { padding: 22px 24px; }
+.ifsf-detail-blurb { font-size: 14px; line-height: 1.6; color: #5B564D; margin-bottom: 22px; }
+.ifsf-detail-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+.ifsf-std-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.ifsf-std-row { display: flex; align-items: center; justify-content: space-between; border-radius: 9px; padding: 10px 12px; }
+.ifsf-std-row-legacy { background: #FBF2DE; }
+.ifsf-std-row-api { background: #E4EFF8; }
+.ifsf-std-name { font-size: 13px; font-weight: 600; color: #3D3A34; }
+.ifsf-std-status { font-size: 11px; font-weight: 600; color: #9A9488; }
+.ifsf-std-status.is-certified { font-weight: 700; color: #1F7A47; display: flex; align-items: center; gap: 4px; }
+.ifsf-std-empty { font-size: 12.5px; color: #9A9488; margin-bottom: 24px; }
+
+/* ---- responsive breakpoint (matches the design's isDesktop = width >= 900) ---- */
+@media (max-width: 899px) {
+	.ifsf-mobile-searchbar { display: flex; }
+	.ifsf-body { padding: 16px; gap: 0; }
+	.ifsf-sidebar { display: none; }
+	.ifsf-main-search { display: none; }
+	.ifsf-sort { display: none; }
+	.ifsf-table-wrap { display: none; }
+	.ifsf-card-list { display: flex; }
+	.ifsf-footnote { display: none; }
+	.ifsf-tabs { padding: 12px 16px; }
+}
+
+/* The mobile filter sheet reuses .ifsf-sidebar's filter-group markup, but
+   without the desktop-only sidebar chrome/hide rule applying to it. */
+.ifsf-sheet-body .ifsf-filter-group { margin-bottom: 22px; }
